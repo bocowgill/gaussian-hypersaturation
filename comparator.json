@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GaussianHypersaturation.global_singleton_counterexample",
+    "GaussianHypersaturation.global_multispecies_counterexample",
+    "GaussianHypersaturation.local_gaussian_counterexample",
+    "GaussianHypersaturation.smooth_local_bound",
+    "GaussianHypersaturation.nondegenerate_gaussian_local_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

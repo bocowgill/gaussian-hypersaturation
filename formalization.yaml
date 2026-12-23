@@ -1,0 +1,143 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Hypersaturation in Gaussian evolutionary competition models: counterexamples and a nondegenerate local bound"
+  description: >-
+    We study the proposed ceiling of twice the number of ESS species for
+    scalar-trait hypersaturation in the Gaussian Lotka–Volterra model of
+    Honasoge et al. (2025). We give a strict singleton ESS with a stable
+    invadable three-species equilibrium, and a strict two-species ESS
+    with a stable invadable five-species equilibrium, in their respective
+    fixed Gaussian models. Both satisfy neighborhood invasion and the
+    alternative communities satisfy the monomorphic invasion-window
+    condition. A third fixed Gaussian model has a strict two-species
+    ESS for which every positive-radius neighborhood admits a spectrally
+    stable, invadable five-species equilibrium clustered around both reference
+    traits; its neighborhood-invasion replacements are also stable.
+    We prove a corrected local ceiling for twice continuously differentiable
+    scalar translation-invariant models with a positive nonsingular
+    reference interaction matrix (entrywise positivity and nonsingularity)
+    and strictly positive residual curvature at every reference trait.
+    In the Gaussian model spectral ecological stability provides
+    nonsingularity, so positive residual curvature suffices at a strict ESS.
+    The bound applies even to nearby positive equilibria without spectral
+    stability. Lean verifies the exact real-valued equilibrium, invasion,
+    stability, and counting arguments, including certified numerical
+    inequalities. The formalization studies ecological equilibria and
+    does not assert trait-evolution convergence.
+  authors:
+    - Bo Cowgill
+  license: Apache-2.0
+  responsible_maintainers:
+    - Bo Cowgill
+classification:
+  arxiv: [q-bio.PE, math.DS]
+  msc2020: ["92D25", "92D15", "37N25", "34D20"]
+sources:
+  - title: "Global and local scalar Gaussian hypersaturation counterexamples and a corrected local bound"
+    type: original-proof
+    relationship: other
+    note: "First presented in this project. Priority across the wider literature is unknown."
+  - title: "Hyper Diversity, Species Richness, and Community Structure in ESS and Non-ESS Communities"
+    authors:
+      - Kailas Shankar Honasoge
+      - Tania L. S. Vincent
+      - Gordon G. McNickle
+      - Roel Dobbe
+      - Kateřina Staňková
+      - Joel S. Brown
+      - Joseph Apaloo
+    id: "https://doi.org/10.1007/s13235-025-00646-2"
+    type: article
+    location: "Dynamic Games and Applications 15 (2025), 1424–1444; Sections 2 and 4, equations (3)–(5)"
+    relationship: background
+    note: "Supplies the model, the scalar ceiling conjecture, and its ecological interpretation."
+    author_endorsement: not-contacted
+  - title: "Adaptive dynamics for physiologically structured population models"
+    authors:
+      - Michel Durinx
+      - Johan A. J. Metz
+      - Géza Meszéna
+    id: "https://doi.org/10.1007/s00285-007-0134-2"
+    type: article
+    location: "Journal of Mathematical Biology 56 (2008), 673–742, Section 3.6"
+    relationship: background
+    note: "Generic local coexistence bound near a singularity. The Gaussian example here is degenerate."
+    author_endorsement: not-contacted
+related_formalizations: []
+status:
+  scope: >-
+    Five theorems prove global singleton and multispecies counterexamples,
+    an arbitrarily local Gaussian counterexample, a smooth scalar local
+    bound, and its Gaussian specialization. All ecological stability
+    claims are the strict spectral criterion at fixed-trait equilibria.
+    The classical ODE linearization implication is used in the interpretation,
+    and is not a separate formalized ODE theorem. The counterexamples
+    have explicit neighborhood invasion and directed monomorphic invasion
+    windows. The corrected bound requires positive second derivative of the
+    load-minus-capacity residual at each reference peak, and its smooth
+    formulation assumes positive reference interactions and nonsingularity.
+    No claim about evolutionary convergence, reachability, vector-valued
+    traits, or all reciprocal pairwise invasions is made.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: "Interactive agent, numerical search and exact certificates, Lean 4, Mathlib, kernel checking."
+      cost:
+        wall_time: "Not tracked precisely"
+        spend_usd: "Not tracked"
+        hardware: "Local machine and model inference service"
+        prompting_notes: "The user selected the research question and directed successive investigations of the global, multispecies, local, and nondegenerate cases."
+  spend_usd: "Not tracked"
+  notes: "Bo Cowgill commissioned and directed the investigation. Codex performed the research, numerical exploration, formal proof development, checks, and drafting. No independent human expert review is claimed."
+fidelity:
+  divergences: >-
+    The paper's Gaussian functions are used with unit competition variance,
+    maximum capacity, and reproductive rate, and scalar traits. The Lean
+    claims formalize fixed-trait ecological coexistence using positive
+    equilibria and strict spectral stability. Multispecies NIS is stated
+    explicitly as invasion of a re-equilibrated replacement community.
+    Directed monomorphic invasion windows are proved; symmetric local
+    mutual invasion is additionally proved for the singleton. The local
+    cluster condition is an explicit surjective assignment within a common
+    radius. Evolutionary convergence and reachability are outside the
+    stated results. The corrected theorem adds precise nondegeneracy
+    hypotheses; the original counterexamples are in the exact Gaussian family.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: "Lean verification and source/statement audits in the same AI-assisted research workflow; no separate human or external review yet."
+alignment:
+  namespace: GaussianHypersaturation
+  statements:
+    - source: "Honasoge et al. Section 2 result (3); unrestricted scalar ceiling"
+      lean: GaussianHypersaturation.global_singleton_counterexample
+      module: Solution
+      status: proved
+      note: "Strict singleton ESS, NIS, symmetric local mutual invasion, positive invadable three-species stable equilibrium, invasion windows."
+    - source: "Honasoge et al. Section 4 conjecture (1), multispecies global ceiling"
+      lean: GaussianHypersaturation.global_multispecies_counterexample
+      module: Solution
+      status: proved
+      note: "Strict two-species ESS with NIS at both residents and a stable invadable five-species equilibrium with invasion windows."
+    - source: "Honasoge et al. Section 2 result (4) and Section 4 conjectures (1)–(2), local scalar ceiling"
+      lean: GaussianHypersaturation.local_gaussian_counterexample
+      module: Solution
+      status: proved
+      note: "Fixed Gaussian parameters and two-species strict ESS; for every positive radius a five-species stable invadable equilibrium represents both peaks and has invasion windows. Stable NIS at both reference residents."
+    - source: "Original sufficient conditions for a scalar local ceiling"
+      lean: GaussianHypersaturation.smooth_local_bound
+      module: Solution
+      status: proved
+      note: "General twice differentiable translation-invariant model. Positive reference interactions, invertible interaction matrix, and positive residual curvature imply a uniform local bound for positive equilibria."
+    - source: "Original nondegenerate correction in the Gaussian model"
+      lean: GaussianHypersaturation.nondegenerate_gaussian_local_bound
+      module: Solution
+      status: proved
+      note: "At a strict ESS, positive residual curvature at every resident gives the uniform local bound."
+acknowledgements: "Lean, Mathlib, and OpenAI Codex. The motivating model and conjecture are due to Honasoge et al."
