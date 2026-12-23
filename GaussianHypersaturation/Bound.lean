@@ -168,7 +168,8 @@ private theorem count_clusters {n m : ℕ} (f : Fin m → Fin n)
     (v : Fin m → ℝ) (hv : Function.Injective v) (g : ℝ → ℝ)
     (hg : ∀ j, g (v j)=0)
     (s : Fin n → Set ℝ) (hmem : ∀ j, v j ∈ s (f j))
-    (hconv : ∀ i, StrictConvexOn ℝ (s i) g) : m ≤ 2*n := by
+    (hconv : ∀ i, StrictConvexOn ℝ (s i) g) :
+    m ≤ 2*n ∧ ∀ i, (Finset.univ.filter (fun j => f j = i)).card ≤ 2 := by
   classical
   have hcard (i : Fin n) : (Finset.univ.filter (fun j => f j=i)).card ≤ 2 := by
     by_contra! h
@@ -180,6 +181,7 @@ private theorem count_clusters {n m : ℕ} (f : Fin m → Fin n)
       (ha' ▸ hmem a) (hb' ▸ hmem b) (hc' ▸ hmem c)
       (hg a) (hg b) (hg c)
       (fun h => hab (hv h)) (fun h => hac (hv h)) (fun h => hbc (hv h))
+  refine ⟨?_, hcard⟩
   have h := Finset.card_eq_sum_card_fiberwise
     (s := (Finset.univ : Finset (Fin m))) (t := (Finset.univ : Finset (Fin n)))
     (f := f) (fun j _ => Finset.mem_coe.mpr (Finset.mem_univ (f j)))
@@ -198,7 +200,9 @@ private theorem close_difference {r t w u v : ℝ}
 /-- Local scalar coexistence bound at a reference equilibrium with nondegenerate
 fitness peaks and nonsingular competition matrix. Every reference peak is represented
 by at least one species in the nearby community. Ecological stability is not needed
-for the nearby community. The radius is independent of the number of nearby species. -/
+for the nearby community. Each assigned cluster has at most two species, and
+the total is at most twice the number of reference species. The radius is
+independent of the number of nearby species. -/
 theorem local_bound {n : ℕ} (hn : 0 < n) {K a : ℝ → ℝ}
     (hK : ContDiff ℝ 2 K) (ha : ContDiff ℝ 2 a)
     {u x : Fin n → ℝ} (h_eq : PositiveEquilibrium K a u x)
@@ -208,7 +212,8 @@ theorem local_bound {n : ℕ} (hn : 0 < n) {K a : ℝ → ℝ}
       ∑ j, x j*deriv (deriv a) (u i-u j) - deriv (deriv K) (u i)) :
     ∃ r > 0, ∀ (m : ℕ) (v y : Fin m → ℝ) (f : Fin m → Fin n),
       Function.Surjective f → (∀ j, |v j-u (f j)| < r) →
-      PositiveEquilibrium K a v y → m ≤ 2*n := by
+      PositiveEquilibrium K a v y →
+      m ≤ 2*n ∧ ∀ i, (Finset.univ.filter (fun j => f j = i)).card ≤ 2 := by
   classical
   let i0 : Fin n := ⟨0,hn⟩
   have : Nonempty (Fin n) := ⟨i0⟩
@@ -429,13 +434,15 @@ private theorem stable_det {n : ℕ} {K a : ℝ → ℝ} {u x : Fin n → ℝ}
 
 /-- Local hypersaturation bound for every nondegenerate scalar ESS in the model
 of Honasoge et al. Both ecological stability and strict global ESS are allowed;
-the nearby community need only be a positive equilibrium. -/
+the nearby community need only be a positive equilibrium. Every assigned cluster
+contains at most two species, and the total is at most twice the reference count. -/
 theorem gaussian_local_bound {n : ℕ} (hn : 0<n) {k b : ℝ} (_hk : 0<k)
     {u x : Fin n → ℝ} (hess : StrictESS (capacity k) (competition b) u x)
     (hnondeg : ∀ i, 0 < deriv (deriv (residual (capacity k) (competition b) u x)) (u i)) :
     ∃ r>0, ∀ (m : ℕ) (v y : Fin m → ℝ) (f : Fin m → Fin n),
       Function.Surjective f → (∀ j, |v j-u (f j)|<r) →
-      PositiveEquilibrium (capacity k) (competition b) v y → m≤2*n := by
+      PositiveEquilibrium (capacity k) (competition b) v y →
+      m ≤ 2*n ∧ ∀ i, (Finset.univ.filter (fun j => f j = i)).card ≤ 2 := by
   have hK : ContDiff ℝ 2 (capacity k) := by unfold capacity; fun_prop
   have ha : ContDiff ℝ 2 (competition b) := by unfold competition; fun_prop
   have hapos (t : ℝ) : 0 < competition b t := by

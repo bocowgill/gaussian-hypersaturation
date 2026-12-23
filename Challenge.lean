@@ -127,8 +127,9 @@ theorem local_gaussian_counterexample :
 
 /-- General smooth scalar local bound: positive equilibrium, positive
 reference interactions, nonsingularity, and strictly positive residual
-curvature at each reference peak suffice for at most two nearby species per
-reference species. The radius is independent of the nearby community size. -/
+curvature at each reference peak suffice for at most two nearby species in each
+assigned cluster and at most twice the reference count in total. The radius is
+independent of the nearby community size. -/
 theorem smooth_local_bound {n : ℕ} (hn : 0 < n) {K a : ℝ → ℝ}
     (hK : ContDiff ℝ 2 K) (ha : ContDiff ℝ 2 a)
     {u x : Fin n → ℝ} (he : PositiveEquilibrium K a u x)
@@ -136,18 +137,21 @@ theorem smooth_local_bound {n : ℕ} (hn : 0 < n) {K a : ℝ → ℝ}
     (hcurv : ∀ i, 0 < ∑ j, x j * deriv (deriv a) (u i-u j) - deriv (deriv K) (u i)) :
     ∃ r > 0, ∀ (m : ℕ) (v y : Fin m → ℝ) (f : Fin m → Fin n),
       Function.Surjective f → (∀ j, |v j-u (f j)| < r) →
-      PositiveEquilibrium K a v y → m ≤ 2*n := by
+      PositiveEquilibrium K a v y →
+      m ≤ 2*n ∧ ∀ i, (Finset.univ.filter (fun j => f j = i)).card ≤ 2 := by
   sorry
 
 /-- In the Gaussian model the local upper bound holds at every strict ESS
 whose residual has strictly positive second derivative at each reference trait.
-Nearby communities need only be positive equilibria. -/
+Nearby communities need only be positive equilibria. Each assigned cluster has
+at most two species, and the total is at most twice the reference count. -/
 theorem nondegenerate_gaussian_local_bound {n : ℕ} (hn : 0 < n) {k b : ℝ} (hk : 0 < k)
     {u x : Fin n → ℝ} (he : StrictESS (capacity k) (competition b) u x)
     (hcurv : ∀ i, 0 < deriv (deriv (residual (capacity k) (competition b) u x)) (u i)) :
     ∃ r > 0, ∀ (m : ℕ) (v y : Fin m → ℝ) (f : Fin m → Fin n),
       Function.Surjective f → (∀ j, |v j-u (f j)| < r) →
-      PositiveEquilibrium (capacity k) (competition b) v y → m ≤ 2*n := by
+      PositiveEquilibrium (capacity k) (competition b) v y →
+      m ≤ 2*n ∧ ∀ i, (Finset.univ.filter (fun j => f j = i)).card ≤ 2 := by
   sorry
 
 end GaussianHypersaturation

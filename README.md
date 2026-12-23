@@ -50,8 +50,8 @@ and their proved counterparts are in [Solution.lean](Solution.lean).
 | `global_singleton_counterexample` | A strict singleton ESS with NIS and local symmetric mutual invasion, together with a stable, invadable three-species equilibrium in the same model. |
 | `global_multispecies_counterexample` | A strict two-species ESS with NIS at both peaks, together with a stable, invadable five-species equilibrium in the same model. |
 | `local_gaussian_counterexample` | In one fixed model, every positive-radius neighborhood of the two ESS traits contains a stable, invadable five-species equilibrium, with both peaks represented. Replacement communities in the NIS condition are also ecologically stable. |
-| `smooth_local_bound` | For twice continuously differentiable scalar capacity and translation-invariant competition, if reference interactions are positive, the reference interaction matrix is nonsingular, and every reference residual curvature is strictly positive, there is a uniform local bound of two per reference species. |
-| `nondegenerate_gaussian_local_bound` | In the original Gaussian model, a strict ESS with strictly positive residual curvature at every peak satisfies the local bound. Spectral stability supplies nonsingularity. |
+| `smooth_local_bound` | For twice continuously differentiable scalar capacity and translation-invariant competition, if reference interactions are positive, the reference interaction matrix is nonsingular, and every reference residual curvature is strictly positive, there is a uniform local bound of two species in each assigned cluster and at most $2n$ in total. |
+| `nondegenerate_gaussian_local_bound` | In the original Gaussian model, a strict ESS with strictly positive residual curvature at every peak satisfies both the per-cluster and total local bounds. Spectral stability supplies nonsingularity. |
 
 The three counterexamples all satisfy the monomorphic invasion-window
 condition and have an unused invading trait in the alternative community.
@@ -61,7 +61,9 @@ its multispecies restriction as proposed in Section 4. The local example rules o
 existence of a small neighborhood with that ceiling, even with NIS and all
 reference peaks represented. The corrected theorem applies to every nearby
 positive equilibrium satisfying the cluster condition, including ecologically
-unstable ones. Its radius can depend on the reference model and ESS and is
+unstable ones. For each reference trait $u_i$, the theorem explicitly bounds
+the number of nearby species assigned to $i$ by two, and also bounds the
+total by $2n$. Its radius can depend on the reference model and ESS and is
 uniform over the number of nearby species.
 
 ## Proof overview
